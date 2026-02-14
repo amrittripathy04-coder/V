@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine Special 💖</title>
+    <style>
+        body {
+            background-color: pink;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+        }
+
+        #yesBtn {
+            background-color: red;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Would you be my Valentine forever? 💖</h1>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💘</button>
+    <button id="noBtn" onclick="noClicked()">No 😢</button>
+
+    <script>
+        let noCount = 0;
+        let yesSize = 18;
+        let noSize = 18;
+
+        function yesClicked() {
+            document.getElementById("question").innerHTML =
+                "💍 Congratulations Future Wifeyyy...!!!!! 💖";
+            document.getElementById("yesBtn").style.display = "none";
+            document.getElementById("noBtn").style.display = "none";
+        }
+
+        function noClicked() {
+            noCount++;
+
+            yesSize += 10;
+            noSize -= 5;
+
+            document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+
+            if (noSize > 5) {
+                document.getElementById("noBtn").style.fontSize = noSize + "px";
+            }
+
+            if (noCount >= 3) {
+                document.getElementById("noBtn").style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
